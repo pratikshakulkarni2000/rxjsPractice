@@ -1,0 +1,32 @@
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Sr No.</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Contact</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody *ngIf="data.length > 0; else noStd;">
+            <tr *ngFor="let s of data; let i = index">
+                <td>{{i + 1}}</td>
+                <td>{{s.fname}} {{s.lname}}</td>
+                <td>{{s.email}}</td>
+                <td>{{s.contact}}</td>
+                <td class="text-center">
+                    <button (click)="onEdit(s)" mat-mini-fab color="accent"><mat-icon>edit</mat-icon></button>
+                </td>
+                <td>
+                    <button (click)="onRemove(s.id)" mat-mini-fab color="warn"><mat-icon>delete</mat-icon></button>
+                </td>
+            </tr>
+        </tbody>
+
+        <ng-template #noStd>
+            <p class="alert alert-warning p-2">No Student information here</p>
+        </ng-template>
+    </table>
+</div>

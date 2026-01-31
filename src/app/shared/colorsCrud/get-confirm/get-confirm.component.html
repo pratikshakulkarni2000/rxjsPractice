@@ -1,0 +1,9 @@
+<p>
+    {{getMsg || "Are you sure to remove?"}}
+</p>
+
+<div class="d-flex justify-content-between">
+    <button (click)="onClose(true)" class="btn btn-primary">Yes</button>
+    <button (click)="onClose(false)" class="btn btn-danger">No</button>
+</div>
+

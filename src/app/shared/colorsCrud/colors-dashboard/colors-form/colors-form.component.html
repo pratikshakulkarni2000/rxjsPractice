@@ -1,0 +1,25 @@
+<h2 class="text-success m-2">
+    {{isInEditMode ? "Update Colors" : "Add Colors"}}
+</h2>
+
+<div class="card">
+    <div class="card-body">
+        <form #clrForm="ngForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="cName">Color Name</label>
+                <input 
+                ngModel
+                name="cName"
+                #cName="ngModel"
+                required
+                type="text" class="form-control">
+
+                <strong class="text-danger" *ngIf="cName.touched && cName.hasError('required')">
+                    This is an required field !!!
+                </strong>
+            </div>
+            <button *ngIf="!isInEditMode" mat-raised-button color="primary" class="w-100">Add Colors</button>
+            <button *ngIf="isInEditMode" type="button" (click)="onUpdate()" mat-raised-button color="accent" class="w-100">Update Colors</button>
+        </form>
+    </div>
+</div>

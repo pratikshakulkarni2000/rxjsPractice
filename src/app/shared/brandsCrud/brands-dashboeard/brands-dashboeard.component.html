@@ -1,0 +1,14 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <app-brands-form
+            (emitAddbrand)="getData($event)"
+            ></app-brands-form>
+        </div>
+        <div class="col-md-6">
+            <app-brands-list
+            [data]="brandsArr"
+            ></app-brands-list>
+        </div>
+    </div>
+</div>

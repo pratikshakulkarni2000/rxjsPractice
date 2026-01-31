@@ -1,0 +1,64 @@
+<div class="card">
+    <div class="card-body">
+        <form #stdForm="ngForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="fname">First Name</label>
+                <input 
+                ngModel
+                name="fname"
+                #fname="ngModel"
+                required
+                type="text" class="form-control">
+
+                <strong class="text-danger" *ngIf="fname.touched && fname.hasError('required')">
+                    this is an required field !!!
+                </strong>
+            </div>
+
+            <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input 
+                ngModel
+                name="lname"
+                #lname="ngModel"
+                required
+                type="text" class="form-control">
+
+                <strong class="text-danger" *ngIf="lname.touched && lname.hasError('required')">
+                    this is an required field !!!
+                </strong>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input 
+                ngModel
+                name="email"
+                #email="ngModel"
+                required
+                type="text" class="form-control">
+
+                <strong class="text-danger" *ngIf="email.touched && email.hasError('required')">
+                    this is an required field !!!
+                </strong>
+            </div>
+
+            <div class="form-group">
+                <label for="contact">Contact</label>
+                <input 
+                ngModel
+                name="contact"
+                #contact="ngModel"
+                required
+                type="text" class="form-control">
+
+                <strong class="text-danger" *ngIf="contact.touched && contact.hasError('required')">
+                    this is an required field !!!
+                </strong>
+            </div>
+
+            <button *ngIf="!isInEditMode" mat-raised-button color="primary" class="w-100">Add Student</button>
+            <button type="button" (click)="onUpdate()" *ngIf="isInEditMode" mat-raised-button color="primary" class="w-100">Update Student</button>
+        </form>
+    </div>
+</div>

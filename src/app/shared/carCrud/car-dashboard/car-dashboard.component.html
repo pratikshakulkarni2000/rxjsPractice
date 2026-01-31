@@ -1,0 +1,14 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <app-car-form
+            (emitNewCars)="getCarsData($event)"
+            ></app-car-form>
+        </div>
+        <div class="col-md-6">
+            <app-car-list
+            [data]="carsArr"
+            ></app-car-list>
+        </div>
+    </div>
+</div>

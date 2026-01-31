@@ -1,0 +1,15 @@
+<ul class="list-group" *ngIf="data.length > 0; else noColors">
+    <li *ngFor="let c of data; ttrackBy : trackById" class="list-group-item d-flex justify-content-between align-items-center">
+        <strong>
+            {{c.cName}}
+        </strong>
+        <div>
+            <button  (click)="onEdit(c)" mat-raised-button color="accent" class="mr-2">edit</button>
+            <button (click)="onRemove(c.id)" mat-raised-button color="warn">delete</button>
+        </div>
+    </li>
+</ul>
+
+<ng-template #noColors>
+    <p class="alert alert-info">No Colors to show !!!</p>
+</ng-template>

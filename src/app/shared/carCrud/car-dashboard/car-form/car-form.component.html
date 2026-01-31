@@ -1,0 +1,17 @@
+<div class="card">
+    <div class="card-body">
+        <form #carForm="ngForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="cName"><strong>Car Name<sup>*</sup></strong></label>
+                <input 
+                ngModel
+                name="cName"
+                required
+                type="text" class="form-control">
+            </div>
+
+            <button *ngIf="!isInEditMode" mat-raised-button color="primary" class="w-100">Add Cars</button>
+            <button (click)="onUpdate()" *ngIf="isInEditMode" mat-raised-button color="primary" class="w-100">Update Cars</button>
+        </form>
+    </div>
+</div>

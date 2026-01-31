@@ -1,0 +1,14 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 my-3">
+            <app-todo-form
+            (emitAddTodo)="getTodo($event)"
+            ></app-todo-form>
+        </div>
+        <div class="col-md-6 my-3">
+            <app-todo-list
+            [data]="todosArr"
+            ></app-todo-list>
+        </div>
+    </div>
+</div>

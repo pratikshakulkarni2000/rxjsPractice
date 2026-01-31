@@ -1,0 +1,21 @@
+<div class="card">
+    <div class="card-body">
+        <form #brandform="ngForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="bName">Brand Name</label>
+                <input 
+                ngModel
+                name="bName"
+                #bName="ngModel"
+                required
+                type="text" class="form-control">
+
+                <strong class="text-danger" *ngIf="bName.touched &&  bName.hasError('required')">
+                    Required field !!!
+                </strong>
+            </div>
+            <button *ngIf="!isInEditMode" mat-raised-button color="accent" class="w-100">Add Brand</button>
+            <button (click)="onUpdate()" type="button" *ngIf="isInEditMode" mat-raised-button color="accent" class="w-100">Update Brand</button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,14 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <app-colors-form
+            (emitNewClr)="getNewClr($event)"
+            ></app-colors-form>
+        </div>
+        <div class="col-md-6"> 
+            <app-colors-list
+            [data]="colorsArr"
+            ></app-colors-list>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,21 @@
+
+
+
+<ul class="list-group" *ngIf="data.length > 0; else noCars">
+    <li 
+    *ngFor="let car of data; trackBy : trackById"
+    class="list-group-item d-flex justify-content-between">
+        <strong>
+            {{car.cName}}
+        </strong>
+
+        <div>
+            <button (click)="onEdit(car)" mat-raised-button color="primary" class="mr-2">edit</button>
+            <button (click)="onRemove(car.id)" mat-raised-button color="accent">delete</button>
+        </div>
+    </li>
+</ul>
+
+<ng-template #noCars>
+    <p class="alert alert-primary p-2">No Cars Here !!!</p>
+</ng-template>
